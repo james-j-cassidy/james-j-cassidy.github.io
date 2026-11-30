@@ -42,7 +42,7 @@ export const INTRODUCTION_OPENING = {
         heading: "Platform architecture",
         points: [
           "Founded a .NET Azure Functions platform: 27 apps and 340+ HTTP endpoints.",
-          "Built on 6 shared private NuGet libraries, each app with its own automated tests.",
+          "Built on 6 shared private NuGet libraries, nearly all apps with their own automated tests.",
           "Wrote the architecture documentation and co-wrote the engineering standards.",
         ],
         tags: [".NET", "Azure", "PostgreSQL", "Legacy modernization"],

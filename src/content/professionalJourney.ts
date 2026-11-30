@@ -101,7 +101,7 @@ export const JOBS: readonly Job[] = [
         challenge:
           "Class action administration ran on MS Access and SQL Server desktop tools.",
         approach:
-          "Architected a .NET Azure Functions platform on 6 shared private NuGet libraries (security, data access, service, domain, validation), each app with its own automated tests.",
+          "Architected a .NET Azure Functions platform on 6 shared private NuGet libraries (security, data access, service, domain, validation), nearly all apps with their own automated tests.",
         impact:
           "340+ HTTP endpoints across 27 apps; all apps and libraries moved from .NET 8 to .NET 10 in two days.",
       },
