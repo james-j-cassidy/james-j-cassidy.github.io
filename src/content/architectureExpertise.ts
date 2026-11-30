@@ -523,8 +523,8 @@ export interface PipelineChange {
 }
 
 // "Delivery pipeline": a change flowing through the quality gates. The gates marked live
-// are this site's real ones (Prettier, Oxlint, strict TypeScript, the Vite build); the
-// rest are planned and shown as planned.
+// are this site's real ones (Prettier, Oxlint, strict TypeScript, the Vite build, and the
+// GitHub Pages deploy on every push to main); the rest are planned and shown as planned.
 export const ARCHITECTURE_PIPELINE = {
   tag: "Quality gates",
   intro:
@@ -592,7 +592,7 @@ export const ARCHITECTURE_PIPELINE = {
       name: "Deploy",
       tool: "GitHub Pages",
       checks: "Built once, released automatically",
-      live: false,
+      live: true,
     },
   ] satisfies readonly PipelineGate[],
   changes: [
@@ -601,7 +601,7 @@ export const ARCHITECTURE_PIPELINE = {
       label: "Clean change",
       caughtBy: null,
       result:
-        "Passed every gate in place. Tests, budgets and automatic deploys are next.",
+        "Passed every gate in place and deployed automatically. Tests and budgets are next.",
     },
     {
       id: "format",
