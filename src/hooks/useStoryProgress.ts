@@ -300,7 +300,15 @@ export function useStoryProgress(
             "--header-compact-height",
           ),
         ) || 0;
-      setTooShort(window.innerHeight - compact < MIN_STAGE_HEIGHT);
+      // The stage's own screen height (svh, with the browser's bars showing), not
+      // innerHeight, which changes as a phone's toolbar slides in and out.
+      const probe = document.createElement("div");
+      probe.style.cssText =
+        "position:fixed;block-size:100svh;visibility:hidden;pointer-events:none";
+      document.body.append(probe);
+      const screenHeight = probe.getBoundingClientRect().height;
+      probe.remove();
+      setTooShort(screenHeight - compact < MIN_STAGE_HEIGHT);
     }
     window.addEventListener("resize", check);
     // The compact header's height is measured after the first layout.
