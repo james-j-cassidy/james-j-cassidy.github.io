@@ -11,6 +11,7 @@
   position: relative;
   align-self: stretch;
   display: grid;
+  min-block-size: 0; // the stage's height, however tall the open card is
   transform: translateX(calc(var(--out) * -120vw * var(--dir, 1)))
     translateZ(calc(var(--out) * -400px))
     rotateY(calc(var(--out) * 55deg * var(--dir, 1)));
@@ -35,19 +36,23 @@
   gap: clamp(var(--space-2), 2.5cqh, var(--space-6));
   align-self: center;
   block-size: 100%;
+  min-block-size: 0; // the open card never stretches it past the stage
   max-block-size: 44rem;
   perspective: 1400px;
 }
 
-// Holds a module: its entrance movement and its lean with the mouse.
+// Holds a module: its entrance movement and its lean with the mouse. Every item names
+// its cell, so the detail cards can lie over all the rows (IntroductionOpeningDetail).
 .slot {
   @include mixins.story-piece(0.25, 1);
+  grid-column: 1;
   inline-size: min(40rem, 100%);
   perspective: 1200px;
   translate: calc(var(--lean-x, 0) * 10px) calc(var(--lean-y, 0) * 6px);
   transition: translate 400ms var(--ease-out);
 
   &[data-side="start"] {
+    grid-row: 1;
     justify-self: start;
     transform-origin: left center;
     transform: translateX(calc((1 - var(--t)) * -70vw * var(--dir, 1)))
@@ -75,6 +80,7 @@
 .hint {
   @include mixins.story-piece(0.7, 1);
   grid-row: 2;
+  grid-column: 1;
   align-self: center;
   justify-self: center;
   margin: 0;

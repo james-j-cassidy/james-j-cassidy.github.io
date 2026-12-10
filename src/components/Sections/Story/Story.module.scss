@@ -3,11 +3,12 @@
 .story {
   // --story-offset: room a section keeps above its stories (a sub-tab bar), pinned
   // with the header.
-  // svh, the screen with the browser's bars showing: the stage always fits above a
-  // phone's toolbar, and does not resize (rescaling every part) as the toolbar slides
-  // in and out while scrolling.
+  // lvh, the screen with the browser's bars collapsed: the stage reaches the bottom of
+  // the screen (behind a phone's floating address bar, as pages do) and does not resize,
+  // rescaling every part, as the toolbar slides in and out while scrolling. (dvh resized
+  // it; svh left a blank band under it on iOS 26, whose full toolbar is tall.)
   --stage-height: calc(
-    100svh - var(--header-compact-height, 0px) - var(--story-offset, 0px)
+    100lvh - var(--header-compact-height, 0px) - var(--story-offset, 0px)
   );
   block-size: calc(
     var(--stage-height) + var(--header-collapse-range, 0px) +

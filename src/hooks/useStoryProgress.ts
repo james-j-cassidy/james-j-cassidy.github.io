@@ -300,11 +300,11 @@ export function useStoryProgress(
             "--header-compact-height",
           ),
         ) || 0;
-      // The stage's own screen height (svh, with the browser's bars showing), not
-      // innerHeight, which changes as a phone's toolbar slides in and out.
+      // The stage's own screen height (lvh, as in Story.module.scss), not innerHeight,
+      // which changes as a phone's toolbar slides in and out.
       const probe = document.createElement("div");
       probe.style.cssText =
-        "position:fixed;block-size:100svh;visibility:hidden;pointer-events:none";
+        "position:fixed;block-size:100lvh;visibility:hidden;pointer-events:none";
       document.body.append(probe);
       const screenHeight = probe.getBoundingClientRect().height;
       probe.remove();
