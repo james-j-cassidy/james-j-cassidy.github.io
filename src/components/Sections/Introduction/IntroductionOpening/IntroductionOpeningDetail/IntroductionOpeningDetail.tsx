@@ -45,19 +45,22 @@ function IntroductionOpeningDetail({
           </svg>
         </button>
       </div>
-      <h4 id={headingId} className={styles.heading}>
-        {heading}
-      </h4>
-      <ul className={styles.points}>
-        {points.map((point) => (
-          <li key={point}>{point}</li>
-        ))}
-      </ul>
-      <ul className={styles.tags}>
-        {tags.map((item) => (
-          <li key={item}>{item}</li>
-        ))}
-      </ul>
+      {/* Scrolls on its own when the stage is too short for the whole card. */}
+      <div className={styles.body}>
+        <h4 id={headingId} className={styles.heading}>
+          {heading}
+        </h4>
+        <ul className={styles.points}>
+          {points.map((point) => (
+            <li key={point}>{point}</li>
+          ))}
+        </ul>
+        <ul className={styles.tags}>
+          {tags.map((item) => (
+            <li key={item}>{item}</li>
+          ))}
+        </ul>
+      </div>
     </section>
   );
 }
