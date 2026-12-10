@@ -9,7 +9,7 @@
     </title>
     <meta
       name="description"
-      content="The living resume of James Joseph Cassidy: software architect and technical leader, 25+ years, U.S. Air Force veteran. Platform architecture, legacy modernization and AI-assisted development in .NET, Azure, React and PostgreSQL."
+      content="Living resume of James Joseph Cassidy: software architect and technical leader, 25+ years, U.S. Air Force veteran. .NET, Azure, React and PostgreSQL."
     />
     <meta name="theme-color" content="#0a1530" />
     <link rel="canonical" href="https://james-j-cassidy.github.io/" />
@@ -30,15 +30,103 @@
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
+    <!-- Who the site is about, for search engines and AI tools; static so crawlers that
+         don't run JavaScript see it. Facts only from src/content (profile.ts, contact.ts). -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "ProfilePage",
+            "@id": "https://james-j-cassidy.github.io/#profilepage",
+            "url": "https://james-j-cassidy.github.io/",
+            "name": "James Joseph Cassidy · Software Architect & Technical Leader",
+            "inLanguage": "en",
+            "isPartOf": { "@id": "https://james-j-cassidy.github.io/#website" },
+            "mainEntity": { "@id": "https://james-j-cassidy.github.io/#person" }
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://james-j-cassidy.github.io/#website",
+            "url": "https://james-j-cassidy.github.io/",
+            "name": "James Joseph Cassidy",
+            "inLanguage": "en",
+            "publisher": { "@id": "https://james-j-cassidy.github.io/#person" }
+          },
+          {
+            "@type": "Person",
+            "@id": "https://james-j-cassidy.github.io/#person",
+            "name": "James Joseph Cassidy",
+            "url": "https://james-j-cassidy.github.io/",
+            "jobTitle": "Software Architect & Technical Leader",
+            "description": "Software architect and technical leader, 25+ years, U.S. Air Force veteran. Platform architecture, legacy modernization and AI-assisted development in .NET, Azure, React and PostgreSQL.",
+            "knowsAbout": [
+              ".NET",
+              "C#",
+              "Azure",
+              "React",
+              "PostgreSQL",
+              "Platform Architecture",
+              "Legacy Modernization",
+              "AI-Assisted Development"
+            ],
+            "sameAs": [
+              "https://www.linkedin.com/in/jamesjosephcassidy/",
+              "https://github.com/james-j-cassidy"
+            ]
+          }
+        ]
+      }
+    </script>
   </head>
   <body>
+    <!-- Plain text for browsers and crawlers without JavaScript. Facts only from
+         src/content (profile.ts, professionalJourney.ts, contact.ts); keep in step. -->
     <noscript>
+      <h1>James Joseph Cassidy</h1>
       <p>
-        James Joseph Cassidy: software architect and technical leader, 25+
-        years, U.S. Air Force veteran. This site needs JavaScript; the resume is
-        at
+        Software Architect &amp; Technical Leader. 25+ years; U.S. Air Force
+        veteran. Platform architecture, legacy modernization and AI-assisted
+        development in .NET, C#, Azure, React and PostgreSQL.
+      </p>
+      <p>
+        This site needs JavaScript for the full story. The resume is at
         <a href="/resume.pdf">/resume.pdf</a>.
       </p>
+      <h2>Experience</h2>
+      <ul>
+        <li>CPT Group: Data and Applications Supervisor, May 2024 to now</li>
+        <li>CoStar Group: Senior Software Engineer, Aug 2021 to Dec 2023</li>
+        <li>
+          ABS Home Mortgage: Senior Software Engineer, Dec 2020 to Aug 2021
+        </li>
+        <li>
+          ARI Network Services: Software Engineer III, May 2015 to Dec 2020
+        </li>
+        <li>
+          McLaughlin Research Corporation: Senior .NET Developer, Oct 2014 to
+          Apr 2015
+        </li>
+        <li>
+          Sunkist Growers: Senior .NET Software Engineer and Architect, Feb 2014
+          to Oct 2014
+        </li>
+        <li>
+          iHerb: Senior Software / IT Project Manager, Mar 2012 to Dec 2013
+        </li>
+        <li>
+          U.S. Air Force: IT Project Manager, Help Desk, Software Engineer,
+          Mechanic, Jan 1999 to Dec 2011
+        </li>
+      </ul>
+      <h2>Links</h2>
+      <ul>
+        <li><a href="/resume.pdf">Resume (PDF)</a></li>
+        <li>
+          <a href="https://www.linkedin.com/in/jamesjosephcassidy/">LinkedIn</a>
+        </li>
+        <li><a href="https://github.com/james-j-cassidy">GitHub</a></li>
+      </ul>
     </noscript>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
