@@ -4,6 +4,7 @@ import {
   type ComponentType,
   type PointerEvent,
 } from "react";
+import { PROFILE } from "../../../content/profile";
 import { SECTIONS, SECTION_LABELS } from "../../../content/sections";
 import { useNavigation } from "../../../state/navigation";
 import ArchitectureExpertise from "../ArchitectureExpertise/ArchitectureExpertise";
@@ -52,9 +53,13 @@ function SectionDeck() {
 
   // Moving to a section puts focus on its heading (not on first load).
   // The window's title names the section showing, so tabs, history and screen readers
-  // can tell the sections apart.
+  // can tell the sections apart. The first section keeps the name and title from
+  // index.html, the one search engines show.
   useEffect(() => {
-    document.title = `${SECTIONS[sectionIndex].label} · James Joseph Cassidy`;
+    document.title =
+      sectionIndex === 0
+        ? `${PROFILE.name} · ${PROFILE.title}`
+        : `${SECTIONS[sectionIndex].label} · ${PROFILE.name}`;
   }, [sectionIndex]);
 
   useEffect(() => {

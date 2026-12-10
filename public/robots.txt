@@ -1,2 +1,4 @@
 User-agent: *
 Allow: /
+
+Sitemap: https://james-j-cassidy.github.io/sitemap.xml
